@@ -1,0 +1,167 @@
+---
+title: "Projet : Burgers et Nutrition"
+output: 
+  pdf_document:
+    latex_engine: xelatex
+    keep_tex: false
+lang: fr
+encoding: UTF-8
+---
+
+# Introduction
+
+## Contexte du Projet
+La restauration rapide occupe aujourd’hui une place importante dans les habitudes alimentaires, notamment à travers des chaînes internationales comme McDonald’s, Burger King et Wendy’s.  
+Cependant, ces produits sont souvent associés à des apports élevés en calories, graisses saturées, sucres et sodium, ce qui les éloigne des recommandations nutritionnelles actuelles.  
+
+L’objectif de ce projet est d’analyser statistiquement et visuellement les profils nutritionnels des produits de fast-food afin d’identifier les différences entre enseignes, d’évaluer les produits les plus sains ou les plus problématiques, et de dégager des tendances globales sur la qualité nutritionnelle.
+
+## Objectif Global
+Ce projet vise à appliquer des méthodes d’analyse descriptive et multivariée (dont l’Analyse en Composantes Principales – ACP) pour :
+
+- Comprendre comment les produits se positionnent par rapport aux recommandations sanitaires.  
+- Identifier les enseignes les plus équilibrées.  
+- Repérer les produits extrêmes (très caloriques, riches en sodium, en sucre ou en graisses saturées).  
+- Identifier les produits « légers » présentant des valeurs réduites en nutriments critiques.  
+- Proposer des recommandations orientées pour effectuer des choix nutritionnels plus stratégiques.
+
+## Problématique
+**Comment les produits de restauration rapide se positionnent-ils par rapport aux recommandations nutritionnelles, et quelles enseignes proposent les menus les plus équilibrés ?**
+
+## Questions d’Étude
+
+### Q1. Profil Nutritionnel Global des Restaurants  
+Comment les restaurants se distinguent-ils par :
+- les moyennes nutritionnelles,  
+- la variabilité de leurs produits,  
+- et les dépassements des seuils critiques (calories, sodium, sucres, graisses saturées) ?
+
+### Q2. Identification des Produits Extrêmes et Légers  
+Quels sont les produits :
+- les plus extrêmes (les plus caloriques, sucrés, salés, gras),  
+- et les plus équilibrés ou « légers » ?
+
+### Q3. Facteurs Influençant la Qualité Nutritionnelle (ACP)  
+Dans quelle mesure :
+- le type de produit,  
+- la catégorie,  
+- la taille (serving size),  
+influencent-ils la densité énergétique et les nutriments critiques ?
+
+## Présentation du Dataset
+Le fichier **NutritionBurger.csv** regroupe trois enseignes de fast-food : **McDonald’s, Burger King et Wendy’s**.  
+Chaque ligne représente un produit unique, et chaque colonne correspond à une variable descriptive ou nutritionnelle (calories, lipides, sucres, sodium, protéines, etc.).
+
+
+
+
+```{r setup, include=FALSE}
+
+knitr::opts_chunk$set(
+  echo = FALSE,     # hides all code
+  message = FALSE,  # hides messages
+  warning = FALSE   # hides warnings
+)
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(tidyr)
+
+```
+
+
+```{r}
+#charger le dataset
+df <- read_delim("NutritionBurger.csv", delim = ";")  
+```
+# Q1. Profil Nutritionnel Global des Restaurants 
+## Moyennes et écarts-types nutritionnels par restaurant
+
+
+```{r}
+#  Calculer les moyennes et écarts-types par restaurant
+profil_restaurant <- df %>%
+  group_by(Restaurant) %>%
+  summarise(
+    n_produits = n(),
+    calories_moy = mean(Calories),
+    calories_sd = sd(Calories),
+    totalfat_moy = mean(TotalFat),
+    totalfat_sd = sd(TotalFat),
+    satfat_moy = mean(SaturatedFat),
+    satfat_sd = sd(SaturatedFat),
+    sodium_moy = mean(Sodium),
+    sodium_sd = sd(Sodium),
+    sugar_moy = mean(Sugar),
+    sugar_sd = sd(Sugar),
+    protein_moy = mean(Protein),
+    protein_sd = sd(Protein)
+  )
+profil_restaurant
+```
+
+### Interprétation :
+ - Les calories moyennes des produits sont comprises entre 300 et 600 kcal.
+ - Burger King propose les produits les plus caloriques, suivi de Wendy's puis McDonald's.
+ - Le sodium moyen varie entre 500 et environ 1300 mg, avec Wendy's légèrement au-dessus de Burger King, et McDonald's en dernier.
+ - La variabilité (écarts-types) montre que certains produits sont bien plus riches que la moyenne.
+
+## Nombre de produits dépassant les seuils critiques
+
+
+```{r}
+
+seuils <- df %>%
+  mutate(
+    high_calories = ifelse(Calories > 700, 1, 0),
+    high_sodium = ifelse(Sodium > 1500, 1, 0),
+    high_sugar = ifelse(Sugar > 20, 1, 0),
+    high_satfat = ifelse(SaturatedFat > 20, 1, 0)
+  ) %>%
+  group_by(Restaurant) %>%
+  summarise(
+    nb_high_calories = sum(high_calories),
+    nb_high_sodium = sum(high_sodium),
+    nb_high_sugar = sum(high_sugar),
+    nb_high_satfat = sum(high_satfat)
+  )
+seuils
+
+```
+### Interprétation :
+ - Wendy's a le plus grand nombre de produits dépassant les calories et le sodium critiques.
+ - Burger King est également élevé pour les calories et les graisses saturées.
+ - McDonald's est globalement plus "modéré", avec peu de dépassements, sauf pour le sucre.
+
+## Visualisation des calories par restaurant
+
+
+```{r}
+
+# Calories moyennes par restaurant
+ggplot(df, aes(x = Restaurant, y = Calories, fill = Restaurant)) +
+  geom_boxplot() +
+  labs(title = "Distribution des calories par restaurant", y = "Calories") +
+  theme_minimal()
+
+```
+
+### Interprétation :
+ - Tous les restaurants sont globalement dans la plage 300-600 kcal.
+ - Burger King est en moyenne le plus calorique, suivi de Wendy's, puis McDonald's.
+ - La dispersion montre que certains produits extrêmes dépassent largement la moyenne.
+
+```{r}
+
+
+
+# Sodium moyen par restaurant
+ggplot(df, aes(x = Restaurant, y = Sodium, fill = Restaurant)) +
+  geom_boxplot() +
+  labs(title = "Distribution du sodium par restaurant", y = "Sodium (mg)") +
+  theme_minimal()
+```
+### Interprétation :
+ - Les niveaux de sodium varient globalement entre environ 500 mg et 1300 mg pour la plupart des produits.
+ - Wendy's dépasse légèrement Burger King pour le sodium moyen, tandis que McDonald's est globalement le plus bas.
+ - La dispersion montre que certains produits sont très riches en sodium, ce qui peut être problématique pour l'apport journalier recommandé.

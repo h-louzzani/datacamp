@@ -1,0 +1,64 @@
+---
+title: "Projet : Burgers et Nutrition"
+author: "Hiba L"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    keep_tex: false
+---
+
+```{r, include=FALSE}
+# Load packages
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(tidyr)
+
+# Import data
+df <- read_delim("NutritionBurger.csv", delim = ";")
+
+# Clean column names
+colnames(df) <- c("Restaurant","Item","Type","Breakfast","ServingSize","Calories",
+                  "TotalFat","SaturatedFat","Cholesterol","Sodium","TotalCarbs",
+                  "Fiber","Sugar","Protein")
+
+# Convert Breakfast to factor
+df$Breakfast <- factor(df$Breakfast, levels = c("Yes","No"))
+
+# Remove NA
+df <- df %>% drop_na()
+
+# Q1 SUMMARY STATS
+df_summary <- df %>%
+  group_by(Restaurant) %>%
+  summarise(
+    Calories_moy = mean(Calories),
+    Gras_moy = mean(TotalFat),
+    SaturatedFat_moy = mean(SaturatedFat),
+    Sodium_moy = mean(Sodium),
+    Sucre_moy = mean(Sugar),
+    Protein_moy = mean(Protein)
+  )
+
+# Q1 Plot (saved)
+plot_q1 <- ggplot(df, aes(Restaurant, Calories, fill = Restaurant)) +
+  geom_boxplot() + theme_minimal() +
+  labs(title = "Distribution des calories par restaurant")
+
+# Q2 TOP & LOW PRODUCTS
+top_calories <- df %>% arrange(desc(Calories)) %>% head(5)
+low_calories <- df %>% arrange(Calories) %>% head(5)
+
+# Q3 PCA PREP
+df_pca <- df %>%
+  select(Calories, TotalFat, SaturatedFat, Sodium, TotalCarbs, Fiber, Sugar, Protein)
+
+df_pca_scaled <- scale(df_pca)
+
+# Run PCA
+pca <- prcomp(df_pca_scaled, center = TRUE, scale. = TRUE)
+
+# Save biplot
+png("biplot.png", width = 700, height = 700)
+biplot(pca, main = "Biplot ACP")
+dev.off()

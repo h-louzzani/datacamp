@@ -1,0 +1,6 @@
+"0",""
+"0","# Calories moyennes par restaurant"
+"0","ggplot(df, aes(x = Restaurant, y = Calories, fill = Restaurant)) +"
+"0","  geom_boxplot() +"
+"0","  labs(title = ""Distribution des calories par restaurant"", y = ""Calories"") +"
+"0","  theme_minimal()"

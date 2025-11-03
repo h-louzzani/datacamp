@@ -1,0 +1,6 @@
+"0",""
+"0","# Sodium moyen par restaurant"
+"0","ggplot(df, aes(x = Restaurant, y = Sodium, fill = Restaurant)) +"
+"0","  geom_boxplot() +"
+"0","  labs(title = ""Distribution du sodium par restaurant"", y = ""Sodium (mg)"") +"
+"0","  theme_minimal()"

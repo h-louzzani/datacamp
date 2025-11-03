@@ -1,0 +1,83 @@
+---
+title: "Projet : Burgers et Nutrition"
+output:
+  pdf_document:
+    keep_tex: false
+---
+
+# Global options
+
+knitr::opts_chunk$set(echo = TRUE)
+
+# Load packages
+
+
+
+# Importer le dataset
+
+
+# Aperçu des données
+
+```
+## cols(
+##   Restaurant = col_character(),
+##   Item = col_character(),
+##   Type = col_character(),
+##   Breakfast = col_character(),
+##   ServingSize = col_double(),
+##   Calories = col_double(),
+##   TotalFat = col_double(),
+##   SaturatedFat = col_double(),
+##   Cholesterol = col_double(),
+##   Sodium = col_double(),
+##   TotalCarbs = col_double(),
+##   Fiber = col_double(),
+##   Sugar = col_double(),
+##   Protein = col_double()
+## )
+```
+
+```
+## # A tibble: 6 x 14
+##   Restaurant Item     Type  Breakfast ServingSize Calories TotalFat SaturatedFat
+##   <chr>      <chr>    <chr> <chr>           <dbl>    <dbl>    <dbl>        <dbl>
+## 1 Wendys     Daves H~ Sand~ No                250      580       33           14
+## 2 Wendys     Daves H~ Sand~ No                332      800       48           21
+## 3 Wendys     Daves H~ Sand~ No                426     1060       67           30
+## 4 Wendys     Baja Sa~ Salad No                341      470       31           10
+## 5 Wendys     Asiago ~ Sand~ No                291      740       38           12
+## 6 Wendys     Baconat~ Sand~ No                304      970       63           27
+## # i 6 more variables: Cholesterol <dbl>, Sodium <dbl>, TotalCarbs <dbl>,
+## #   Fiber <dbl>, Sugar <dbl>, Protein <dbl>
+```
+
+```
+##   Restaurant            Item               Type            Breakfast        
+##  Length:80          Length:80          Length:80          Length:80         
+##  Class :character   Class :character   Class :character   Class :character  
+##  Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+##                                                                             
+##                                                                             
+##                                                                             
+##   ServingSize       Calories         TotalFat      SaturatedFat   
+##  Min.   : 75.0   Min.   :  20.0   Min.   : 0.00   Min.   : 0.000  
+##  1st Qu.:127.8   1st Qu.: 327.5   1st Qu.:15.75   1st Qu.: 4.000  
+##  Median :158.0   Median : 435.0   Median :23.00   Median : 6.000  
+##  Mean   :198.8   Mean   : 468.8   Mean   :24.97   Mean   : 8.194  
+##  3rd Qu.:250.0   3rd Qu.: 580.0   3rd Qu.:30.25   3rd Qu.:10.250  
+##  Max.   :455.0   Max.   :1160.0   Max.   :76.00   Max.   :30.000  
+##   Cholesterol         Sodium         TotalCarbs        Fiber      
+##  Min.   :  0.00   Min.   :  10.0   Min.   : 4.00   Min.   :0.000  
+##  1st Qu.: 30.00   1st Qu.: 627.5   1st Qu.:29.00   1st Qu.:1.000  
+##  Median : 55.00   Median : 885.0   Median :38.00   Median :2.000  
+##  Mean   : 65.55   Mean   : 912.8   Mean   :39.31   Mean   :2.388  
+##  3rd Qu.: 75.00   3rd Qu.:1172.5   3rd Qu.:51.00   3rd Qu.:3.000  
+##  Max.   :265.00   Max.   :2020.0   Max.   :74.00   Max.   :8.000  
+##      Sugar          Protein     
+##  Min.   : 0.00   Min.   : 1.00  
+##  1st Qu.: 4.00   1st Qu.:13.75  
+##  Median : 6.00   Median :19.50  
+##  Mean   : 7.85   Mean   :21.91  
+##  3rd Qu.: 9.25   3rd Qu.:29.25  
+##  Max.   :48.00   Max.   :72.00
+```

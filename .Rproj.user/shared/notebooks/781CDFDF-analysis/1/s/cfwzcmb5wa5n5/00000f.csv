@@ -1,0 +1,2 @@
+"0","#charger le dataset"
+"0","df <- read_delim(""NutritionBurger.csv"", delim = "";"")  "

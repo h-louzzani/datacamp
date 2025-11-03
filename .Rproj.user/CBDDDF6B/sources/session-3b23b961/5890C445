@@ -1,0 +1,30 @@
+{
+    "id": "5890C445",
+    "path": "~/Data mining/datacamp/analysis.Rmd",
+    "project_path": "analysis.Rmd",
+    "type": "r_markdown",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1762093442326.0,
+    "source_on_save": true,
+    "relative_order": 1,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "106,99",
+        "scrollLine": "97",
+        "rmdVisualMode": "false",
+        "rmdVisualCollapsedChunks": "",
+        "rmdVisualModeLocation": "2:0",
+        "last_setup_crc32": "3b23b9616b799d45"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1762128371,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1762128371446,
+    "read_only": false,
+    "read_only_alternatives": []
+}
